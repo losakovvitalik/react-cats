@@ -1,0 +1,126 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(24 18 36 / 0.55);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  animation: fade-in 160ms ease-out;
+}
+
+/* Focused programmatically on open; the panel itself needs no ring. */
+.overlay:focus {
+  outline: none;
+}
+
+.column {
+  max-width: 576px;
+  margin: 0 auto;
+  padding: 12px 16px 48px;
+}
+
+.bar {
+  position: sticky;
+  top: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.92);
+  color: #26232c;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.count {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffe4e6;
+  color: #be123c;
+  font-size: 14px;
+  text-align: center;
+}
+
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f0f4;
+  color: #26232c;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 40px 24px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.92);
+  color: #57506a;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.emptyIcon {
+  margin-bottom: 8px;
+  color: #e11d48;
+}
+
+.emptyTitle {
+  color: #26232c;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.note {
+  margin: 24px 0 0;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 14px;
+  text-align: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: none;
+  }
+}

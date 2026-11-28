@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# React Cats 🐈
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An endless feed of cats from [cataas.com](https://cataas.com): an infinite scroll playground built with React.
 
-## Available Scripts
+**Demo:** https://spr1ng9er.github.io/react-cats/
 
-In the project directory, you can run:
+## Features
 
-### `yarn start`
+- **Infinite scroll without repeats.** Every cat in the catalogue (about 2,200) appears exactly once, in a new random order on every visit.
+- **Virtualized list.** Only the cards near the viewport are in the DOM, so the page stays fast after hundreds of cats.
+- **Prefetching.** The next batch starts loading a few cards before the end, so you never wait at the bottom.
+- **Photos in their own shape.** Portrait cats get a portrait card (up to 4:5), landscape ones a landscape card (up to 16:9). Extra-tall or extra-wide photos are shown whole over a blurred copy of themselves instead of losing a head or a tail.
+- **Favorites.** Like a cat with the heart button or a double-tap on the photo. Liked cats are kept in `localStorage` and live in the Favorites panel (`#favorites`, so the back gesture closes it).
+- **Error handling.** Failed requests and broken images show a message with a retry button instead of an empty gap.
+- **Sharing.** VK, Telegram, copy link, and the native share sheet on phones.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## How the feed avoids repeats
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+The obvious approach is to call the random endpoint (`/cat?json=true`) once per card. That has two problems:
 
-### `yarn test`
+1. **Random means repeats.** With ~2,200 cats, the odds of seeing a duplicate reach ~44% by the 50th cat and ~90% by the 100th.
+2. **It breaks on iPhone.** iOS WebKit (Safari, the Telegram in-app browser) merges simultaneous identical XHR requests into one, so all ten cards of a batch got the same cat.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Instead, the app asks `/api/count` once, splits the catalogue into pages of 10, and shuffles the page numbers. Each batch is a single `fetch` to `/api/cats?skip=…&limit=10` for the next page in that order. Pages never overlap, so no cat appears twice until the catalogue runs out. As a safety net, the feed also drops any id it has already shown. See [`src/hooks/useCatFeed.ts`](src/hooks/useCatFeed.ts).
 
-### `yarn build`
+## Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React 19 + TypeScript, built with Vite
+- [TanStack Query](https://tanstack.com/query) (`useInfiniteQuery`) for loading, caching and retries
+- [TanStack Virtual](https://tanstack.com/virtual) (`useWindowVirtualizer`) for the virtualized list
+- CSS Modules
+- Vitest + Testing Library, oxlint
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm install
+npm run dev        # dev server at http://localhost:5173/react-cats/
+npm test           # unit and component tests
+npm run lint
+npm run build      # type-check and build into dist/
+npm run deploy     # build and publish dist/ to GitHub Pages
+```

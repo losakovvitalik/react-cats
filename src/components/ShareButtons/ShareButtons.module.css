@@ -1,0 +1,46 @@
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.vk {
+  background: #0077ff;
+}
+
+.telegram {
+  background: #26a5e4;
+}
+
+.neutral {
+  background: #f1f0f4;
+  color: #26232c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+.list {
+  position: relative;
+  width: 100%;
+  /* The virtualizer keeps the scroll position steady when cards above the
+     viewport change size; the browser's own scroll anchoring would fight it. */
+  overflow-anchor: none;
+}
+
+.row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.static {
+  display: grid;
+  gap: 24px;
+}
+
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.92);
+  color: #26232c;
+  text-align: center;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.action {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #26232c;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}

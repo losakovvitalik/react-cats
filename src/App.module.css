@@ -1,39 +1,130 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.column {
+  position: relative;
+  max-width: 576px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Sticky, so Favorites is one tap away however far down the feed you are. */
+.header {
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgb(31 20 60 / 0.12);
+  color: #26232c;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: #57506a;
+  font-size: 14px;
+}
+
+.subtitle a {
+  color: inherit;
+}
+
+.favoritesButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #26232c;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favoritesButton:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.favoritesIcon {
+  color: #fb7185;
+}
+
+.badge {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* On phones the subtitle would push the header to two extra lines. */
+@media (max-width: 420px) {
+  .subtitle {
+    display: none;
+  }
+}
+
+/* Very narrow screens: heart and counter only; the word stays for screen readers. */
+@media (max-width: 340px) {
+  .favoritesLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .warm {
-    background-color: #4158D0;
-    background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+  background-color: #4158d0;
+  background-image: linear-gradient(43deg, #4158d0 0%, #c850c0 46%, #ffcc70 100%);
 }
 
 .blue {
-    background-color: #0093E9;
-    background-image: linear-gradient(160deg, #0093E9 0%, #80D0C7 100%);
+  background-color: #0093e9;
+  background-image: linear-gradient(160deg, #0093e9 0%, #80d0c7 100%);
 }
 
 .light {
-    background-color: #D9AFD9;
-    background-image: linear-gradient(0deg, #D9AFD9 0%, #97D9E1 100%);
+  background-color: #d9afd9;
+  background-image: linear-gradient(0deg, #d9afd9 0%, #97d9e1 100%);
 }
 
 .green {
-    background-color: #85FFBD;
-    background-image: linear-gradient(45deg, #85FFBD 0%, #FFFB7D 100%);
+  background-color: #85ffbd;
+  background-image: linear-gradient(45deg, #85ffbd 0%, #fffb7d 100%);
 }
 
 .orange {
-    background-color: #FBAB7E;
-    background-image: linear-gradient(62deg, #FBAB7E 0%, #F7CE68 100%);
-}
-
-.catWrap {
-    width: 100%;
-    margin: 15px 0;
-}
-
-@media (max-width: 600px) {
-    .catWrap {
-        margin: 10px 0;
-    }
-}
-
-.catWrap:first-child {
-    margin-top: 0;
+  background-color: #fbab7e;
+  background-image: linear-gradient(62deg, #fbab7e 0%, #f7ce68 100%);
 }
