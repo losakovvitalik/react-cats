@@ -7,7 +7,8 @@ import { ToastProvider } from './components/Toast/ToastProvider'
 import { stubCataas } from './test/fakeCataas'
 
 function renderApp() {
-  stubCataas(15)
+  // cat-000, cat-002, … are "fluffy"; every cat is "cute".
+  stubCataas(15, (i) => (i % 2 === 0 ? ['cute', 'fluffy'] : ['cute']))
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   const user = userEvent.setup()
   render(
@@ -19,6 +20,47 @@ function renderApp() {
   )
   return user
 }
+
+describe('tags', () => {
+  it('opens a feed of one tag from a card and goes back to all cats', async () => {
+    const user = renderApp()
+
+    const [fluffy] = await screen.findAllByRole('button', { name: 'fluffy' })
+    await user.click(fluffy)
+
+    expect(window.location.search).toBe('?tag=fluffy')
+    expect(await screen.findByText('Cats tagged')).toHaveTextContent('Cats tagged fluffy')
+    await waitFor(() => {
+      const articles = screen.getAllByRole('article')
+      expect(articles.length).toBeGreaterThan(0)
+      // Every card on screen has the tag, highlighted as the current one.
+      for (const article of articles) {
+        expect(within(article).getByRole('button', { name: 'fluffy' })).toHaveAttribute(
+          'aria-current',
+          'true',
+        )
+      }
+    })
+
+    await user.click(screen.getByRole('button', { name: 'Show all' }))
+    expect(window.location.search).toBe('')
+    expect(screen.queryByText('Cats tagged')).not.toBeInTheDocument()
+  })
+
+  it('opens a tag from the favorites panel and closes the panel', async () => {
+    const user = renderApp()
+
+    const [firstLike] = await screen.findAllByRole('button', { name: 'Like' })
+    await user.click(firstLike)
+    await user.click(screen.getByRole('button', { name: /Favorites/ }))
+    const panel = await screen.findByRole('dialog')
+
+    await user.click(within(panel).getByRole('button', { name: 'cute' }))
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(window.location.search).toBe('?tag=cute')
+  })
+})
 
 describe('favorites', () => {
   it('collects liked cats in the Favorites panel', async () => {

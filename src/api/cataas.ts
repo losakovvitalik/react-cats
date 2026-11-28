@@ -28,13 +28,17 @@ export async function fetchCatCount(signal?: AbortSignal): Promise<number> {
 
 interface PageRequest {
   skip: number
+  /** At most 100: the API rejects bigger pages. */
   limit: number
+  /** Only cats with this tag (case-insensitive). */
+  tag?: string
   signal?: AbortSignal
 }
 
 /** One page of the catalogue. The order is stable, so pages never overlap. */
-export async function fetchCatsPage({ skip, limit, signal }: PageRequest): Promise<Cat[]> {
+export async function fetchCatsPage({ skip, limit, tag, signal }: PageRequest): Promise<Cat[]> {
   const params = new URLSearchParams({ skip: String(skip), limit: String(limit) })
+  if (tag) params.set('tags', tag)
   const cats = await getJson<RawCat[]>(`/api/cats?${params}`, signal)
   return cats.map(normalizeCat)
 }

@@ -2,6 +2,7 @@ import { useState, type SyntheticEvent } from 'react'
 import { catImageUrl, type Cat } from '../../api/cataas'
 import catLoader from '../../assets/cat.gif'
 import { favoritesStore, useIsFavorite } from '../../lib/favorites'
+import { showTag, useActiveTag } from '../../lib/location'
 import { DEFAULT_RATIO, clampRatio, fillsBox, getKnownRatio, rememberRatio } from '../../lib/photoRatio'
 import { HeartIcon } from '../HeartIcon'
 import { ShareButtons } from '../ShareButtons/ShareButtons'
@@ -20,6 +21,7 @@ export function CatCard({ cat }: Props) {
   // Bumped on every double-tap: replays the heart animation.
   const [burst, setBurst] = useState(0)
   const liked = useIsFavorite(cat.id)
+  const activeTag = useActiveTag()
 
   const imageUrl = catImageUrl(cat.id)
   const alt = cat.tags.length > 0 ? `Cat: ${cat.tags.join(', ')}` : 'A random cat'
@@ -78,11 +80,22 @@ export function CatCard({ cat }: Props) {
       <div className={styles.footer}>
         {cat.tags.length > 0 && (
           <ul className={styles.tags} aria-label="Tags">
-            {cat.tags.map((tag) => (
-              <li key={tag} className={styles.tag}>
-                {tag}
-              </li>
-            ))}
+            {cat.tags.map((tag) => {
+              const active = tag.toLowerCase() === activeTag
+              return (
+                <li key={tag}>
+                  <button
+                    type="button"
+                    className={`${styles.tag} ${active ? styles.activeTag : ''}`}
+                    onClick={() => showTag(tag)}
+                    aria-current={active ? 'true' : undefined}
+                    title={`Only cats tagged “${tag}”`}
+                  >
+                    {tag}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         )}
         <div className={styles.actions}>

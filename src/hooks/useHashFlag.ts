@@ -1,9 +1,5 @@
 import { useCallback, useRef, useSyncExternalStore } from 'react'
-
-const subscribe = (onChange: () => void) => {
-  window.addEventListener('hashchange', onChange)
-  return () => window.removeEventListener('hashchange', onChange)
-}
+import { navigate, subscribeToLocation } from '../lib/location'
 
 /**
  * A boolean kept in the URL hash (`#favorites`). Opening adds a history entry,
@@ -12,7 +8,7 @@ const subscribe = (onChange: () => void) => {
 export function useHashFlag(name: string) {
   const hash = `#${name}`
   const isOn = useSyncExternalStore(
-    subscribe,
+    subscribeToLocation,
     () => window.location.hash === hash,
     () => false,
   )
@@ -33,8 +29,7 @@ export function useHashFlag(name: string) {
     } else {
       // The page was opened with the hash already in the URL: just drop it.
       const { pathname, search } = window.location
-      window.history.replaceState(window.history.state, '', pathname + search)
-      window.dispatchEvent(new HashChangeEvent('hashchange'))
+      navigate(pathname + search, { replace: true })
     }
   }, [hash])
 

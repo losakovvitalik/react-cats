@@ -10,6 +10,7 @@ An endless feed of cats from [cataas.com](https://cataas.com): an infinite scrol
 - **Virtualized list.** Only the cards near the viewport are in the DOM, so the page stays fast after hundreds of cats.
 - **Prefetching.** The next batch starts loading a few cards before the end, so you never wait at the bottom.
 - **Photos in their own shape.** Portrait cats get a portrait card (up to 4:5), landscape ones a landscape card (up to 16:9). Extra-tall or extra-wide photos are shown whole over a blurred copy of themselves instead of losing a head or a tail.
+- **Feeds by tag.** Tap a tag under a cat (fluffy, funny, sleepy…) to see only cats with that tag. The tag lives in the URL (`?tag=fluffy`), so the link can be shared and the back button returns to the full feed. Most tags have under 100 cats and load, shuffled, in one request.
 - **Favorites.** Like a cat with the heart button or a double-tap on the photo. Liked cats are kept in `localStorage` and live in the Favorites panel (`#favorites`, so the back gesture closes it).
 - **Error handling.** Failed requests and broken images show a message with a retry button instead of an empty gap.
 - **Sharing.** VK, Telegram, copy link, and the native share sheet on phones.

@@ -1,6 +1,7 @@
 import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useCatFeed } from '../../hooks/useCatFeed'
+import { showTag } from '../../lib/location'
 import { CatCard, CatCardSkeleton } from '../CatCard/CatCard'
 import styles from './CatFeed.module.css'
 
@@ -10,7 +11,8 @@ const GAP = 24
 /** Start loading the next batch this many cards before the end. */
 const PREFETCH_DISTANCE = 4
 
-export function CatFeed() {
+/** All cats, or only those with `tag`. Remount it (`key`) when the tag changes. */
+export function CatFeed({ tag = null }: { tag?: string | null }) {
   const {
     cats,
     total,
@@ -22,7 +24,7 @@ export function CatFeed() {
     loadMore,
     retry,
     startOver,
-  } = useCatFeed()
+  } = useCatFeed(tag)
 
   const listRef = useRef<HTMLDivElement>(null)
   const [scrollMargin, setScrollMargin] = useState(0)
@@ -114,11 +116,24 @@ export function CatFeed() {
         })}
       </div>
 
-      {!hasNextPage && (
+      {!hasNextPage && tag === null && (
         <div className={styles.notice}>
           <p>That’s all {total ?? cats.length} cats. You’ve seen every single one 🐾</p>
           <button type="button" className={styles.action} onClick={handleStartOver}>
             Shuffle and start over
+          </button>
+        </div>
+      )}
+
+      {!hasNextPage && tag !== null && (
+        <div className={styles.notice}>
+          <p>
+            {cats.length === 0
+              ? `No cats are tagged “${tag}”.`
+              : `That’s all ${cats.length} ${cats.length === 1 ? 'cat' : 'cats'} tagged “${tag}” 🐾`}
+          </p>
+          <button type="button" className={styles.action} onClick={() => showTag(null)}>
+            Show all cats
           </button>
         </div>
       )}

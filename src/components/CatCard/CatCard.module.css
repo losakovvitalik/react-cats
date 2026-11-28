@@ -121,12 +121,31 @@
 
 .tag {
   padding: 3px 10px;
+  border: 0;
   border-radius: 999px;
   background: #fce7f3;
   color: #9d174d;
+  font: inherit;
   font-size: 14px;
   font-weight: 500;
   text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tag:hover {
+  background: #fbcfe8;
+}
+
+.tag:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.activeTag,
+.activeTag:hover {
+  background: #9d174d;
+  color: #fff;
 }
 
 .actions {

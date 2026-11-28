@@ -4,6 +4,7 @@ import { FavoritesPanel } from './components/FavoritesPanel/FavoritesPanel'
 import { HeartIcon } from './components/HeartIcon'
 import { useHashFlag } from './hooks/useHashFlag'
 import { useFavorites } from './lib/favorites'
+import { showTag, useActiveTag } from './lib/location'
 import styles from './App.module.css'
 
 /** Gradient name → its middle colour, used where the gradient can't reach. */
@@ -26,6 +27,7 @@ export default function App() {
   const [background] = useState(pickBackground)
   const [favoritesOpen, openFavorites, closeFavorites] = useHashFlag('favorites')
   const favoritesCount = useFavorites().length
+  const activeTag = useActiveTag()
   const favoritesButton = useRef<HTMLButtonElement>(null)
   const favoritesWasOpen = useRef(false)
   // Focus is moved around only for keyboard users: on phones Safari would draw
@@ -55,33 +57,59 @@ export default function App() {
       {/* `inert` keeps focus and screen readers inside the open favorites panel. */}
       <div className={styles.column} inert={favoritesOpen}>
         <header className={styles.header}>
-          <div className={styles.heading}>
-            <h1 className={styles.title}>React Cats</h1>
-            <p className={styles.subtitle}>
-              An endless feed of cats from{' '}
-              <a href="https://cataas.com" target="_blank" rel="noopener noreferrer">
-                cataas.com
-              </a>
-            </p>
+          <div className={styles.headerRow}>
+            <div className={styles.heading}>
+              <h1 className={styles.title}>React Cats</h1>
+              <p className={styles.subtitle}>
+                An endless feed of cats from{' '}
+                <a href="https://cataas.com" target="_blank" rel="noopener noreferrer">
+                  cataas.com
+                </a>
+              </p>
+            </div>
+            <button
+              ref={favoritesButton}
+              type="button"
+              className={styles.favoritesButton}
+              onClick={(event) => {
+                // `detail` counts mouse/touch clicks; it is 0 for Enter or Space.
+                setOpenedWithKeyboard(event.detail === 0)
+                openFavorites()
+              }}
+              aria-haspopup="dialog"
+            >
+              <HeartIcon filled size={18} className={styles.favoritesIcon} />
+              <span className={styles.favoritesLabel}>Favorites</span>
+              <span className={styles.badge}>{favoritesCount}</span>
+            </button>
           </div>
-          <button
-            ref={favoritesButton}
-            type="button"
-            className={styles.favoritesButton}
-            onClick={(event) => {
-              // `detail` counts mouse/touch clicks; it is 0 for Enter or Space.
-              setOpenedWithKeyboard(event.detail === 0)
-              openFavorites()
-            }}
-            aria-haspopup="dialog"
-          >
-            <HeartIcon filled size={18} className={styles.favoritesIcon} />
-            <span className={styles.favoritesLabel}>Favorites</span>
-            <span className={styles.badge}>{favoritesCount}</span>
-          </button>
+
+          {activeTag && (
+            <div className={styles.filter}>
+              <p className={styles.filterText}>
+                Cats tagged <span className={styles.filterTag}>{activeTag}</span>
+              </p>
+              <button
+                type="button"
+                className={styles.clearFilter}
+                onClick={() => showTag(null)}
+              >
+                Show all
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                  <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          )}
         </header>
         <main>
-          <CatFeed />
+          {/* A fresh feed per tag: its own list, scroll and loading state. */}
+          <CatFeed key={activeTag ?? 'all'} tag={activeTag} />
         </main>
       </div>
 
