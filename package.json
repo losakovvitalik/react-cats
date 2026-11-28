@@ -9,9 +9,7 @@
     "preview": "vite preview",
     "lint": "oxlint",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
@@ -29,7 +27,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "gh-pages": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.95.0",
     "typescript": "~7.0.2",

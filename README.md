@@ -2,7 +2,7 @@
 
 An endless feed of cats from [cataas.com](https://cataas.com): an infinite scroll playground built with React.
 
-**Demo:** https://spr1ng9er.github.io/react-cats/
+**Demo:** https://losakovvitalik.github.io/react-cats/
 
 ## Features
 
@@ -40,5 +40,8 @@ npm run dev        # dev server at http://localhost:5173/react-cats/
 npm test           # unit and component tests
 npm run lint
 npm run build      # type-check and build into dist/
-npm run deploy     # build and publish dist/ to GitHub Pages
 ```
+
+## Deployment
+
+Every push to `main` is linted, tested, built and published to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It can also be started by hand from the Actions tab.
